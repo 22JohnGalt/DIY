@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shroud PII Benchmark | DAIY Lab</title>
+  <meta name="description" content="Pareto-frontier technical benchmark of Shroud local CPU PII masking across 1,194 frozen public documents (TAB ECHR, Gretel EU Finance, NVIDIA Nemotron-PII).">
+  <meta name="theme-color" content="#13131a">
+  <meta name="color-scheme" content="dark">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Shroud PII Benchmark | DAIY Lab">
+  <meta property="og:description" content="Local CPU privacy masking on the Pareto frontier across peak RAM, latency, precision, and real European legal rulings.">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../fonts/space-mono-bold-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/source-sans-3-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="report.css">
+  <script src="benchmark-data.js" defer></script>
+  <script src="layout-solver.js" defer></script>
+  <script src="charts.js" defer></script>
+  <script src="report.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="wrap site-header">
+    <a class="wordmark" href="../index.html">D<span>AI</span>Y Lab</a>
+    <a class="header-back" href="../index.html#shroud">← Back to Shroud</a>
+  </header>
+
+  <div class="wrap site-layout">
+    <nav class="section-index" aria-label="Report Index">
+      <p>Report Index</p>
+      <ul>
+        <li><a href="#frontiers" aria-current="location">Frontiers</a></li>
+        <li><a href="#eu-quasi">EU &amp; GDPR</a></li>
+        <li><a href="#stress-tests">Stress</a></li>
+        <li><a href="#methodology">Method</a></li>
+      </ul>
+    </nav>
+
+    <main id="main" tabindex="-1">
+      <!-- 01. Opening Fold: Balanced Hero + 2x2 Pareto Quad + Interactive Stage -->
+      <section class="report-hero" id="frontiers" aria-labelledby="report-title">
+        <p class="report-kicker">Shroud Benchmark · 1,194 Public Documents · CPU-Only</p>
+        <div class="editorial-head is-hero">
+          <h1 id="report-title">Shroud on the Pareto frontier</h1>
+          <p class="report-lede">
+            We tested Shroud with its shipped defaults against 8 open-source PII tools across European court rulings, multilingual financial records, and global documents, running strictly on CPU with no GPU.
+          </p>
+        </div>
+
+        <div class="stat-hairline" aria-label="Headline benchmark figures">
+          <div class="stat-cell">
+            <span class="stat-value is-accent">1.72 GB</span>
+            <span class="stat-label">Peak memory on CPU (runs comfortably on 8 GB laptops)</span>
+          </div>
+          <div class="stat-cell">
+            <span class="stat-value">0.19 s</span>
+            <span class="stat-label">Average time per document (~230 pages/min, zero GPU)</span>
+          </div>
+          <div class="stat-cell">
+            <span class="stat-value">#1 F1</span>
+            <span class="stat-label">Best accuracy-vs-overmasking balance (0.771 · 1.2% collateral)</span>
+          </div>
+        </div>
+
+        <div class="quad-intro">
+          <h2>Four frontiers at a glance</h2>
+          <div class="quad-legend" aria-hidden="true">
+            <span class="legend-item"><i class="legend-swatch is-shroud"></i>Shroud modes</span>
+            <span class="legend-item"><i class="legend-swatch is-front"></i>Frontier anchors</span>
+            <span class="legend-item"><i class="legend-swatch is-base"></i>Baselines</span>
+          </div>
+        </div>
+
+        <div id="pareto-quad" class="quad-grid" data-js-only hidden></div>
+
+        <div id="deep-dive-stage" class="stage-frame" data-js-only hidden>
+          <div class="stage-header">
+            <span id="deep-dive-title" class="stage-title">01 · Peak RAM Frontier</span>
+            <span id="deep-dive-delta" class="stage-delta"></span>
+          </div>
+          <div id="deep-dive-controls" class="stage-controls"></div>
+          <div id="deep-dive-plot" class="stage-plot"></div>
+          <div id="deep-dive-readout" class="specimen-bar" aria-live="polite" aria-atomic="true"></div>
+        </div>
+
+        <noscript>
+          <p class="section-lede">Enable JavaScript to interact with the Pareto charts. Machine-readable metrics are available directly in <a href="artifacts/benchmark-data.json">artifacts/benchmark-data.json</a>.</p>
+        </noscript>
+
+        <div class="disclosure-stack">
+          <div class="disclosure-box">
+            <button type="button" class="project-action" data-project-disclosure aria-controls="full-scorecard-panel" aria-expanded="false" hidden>
+              <span>Technical detail: full 11-model scorecard, 95% CIs &amp; CPU latency table</span>
+              <span class="project-action-icon" aria-hidden="true"><span></span></span>
+            </button>
+            <div class="disclosure-body" id="full-scorecard-panel">
+              <div id="full-scorecard-table"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02. EU Multilingual & GDPR Quasi-Identifiers (Unified 2-Tab Stage) -->
+      <section class="section" id="eu-quasi" aria-labelledby="eu-quasi-title">
+        <div class="editorial-head">
+          <h2 id="eu-quasi-title">European languages &amp; GDPR coverage</h2>
+          <p class="section-lede">
+            Across Italian, German, French, Spanish, and English financial records, Shroud leads Protegrity-PII by +16.6 to +25.5 points while serving all five languages from a single 1.27 GB package. Switch tabs below to inspect GDPR quasi-identifiers.
+          </p>
+        </div>
+
+        <div class="stage-frame is-subtle" data-js-only hidden>
+          <div class="stage-tabs" role="tablist" aria-label="European and GDPR views">
+            <button type="button" role="tab" class="stage-tab" data-eu-tab="languages" aria-selected="true">
+              <span>5 European Languages</span>
+              <small>Gretel EU Finance</small>
+            </button>
+            <button type="button" role="tab" class="stage-tab" data-eu-tab="quasi" aria-selected="false">
+              <span>GDPR Quasi-Identifiers</span>
+              <small>Track 2 vs. Peak RAM</small>
+            </button>
+          </div>
+
+          <div id="eu-tab-languages" role="tabpanel">
+            <div class="stage-header">
+              <span class="stage-title">05A · European Multilingual Matrix (IT / DE / FR / ES / EN)</span>
+              <span class="stage-delta">+16.6 to +25.5 pp over Protegrity-PII in every EU language</span>
+            </div>
+            <div id="eu-matrix-controls" class="stage-controls"></div>
+            <div id="eu-matrix-plot" class="stage-plot"></div>
+            <div id="eu-matrix-readout" class="specimen-bar" aria-live="polite" aria-atomic="true"></div>
+          </div>
+
+          <div id="eu-tab-quasi" role="tabpanel" hidden>
+            <div class="stage-header">
+              <span class="stage-title">05B · Track 2 GDPR Quasi-Identifiers vs. Peak RAM</span>
+              <span class="stage-delta">#1 Quasi recall (59.0% span / 69.1% char) in 2.27 GB RSS</span>
+            </div>
+            <div id="quasi-controls" class="stage-controls"></div>
+            <div id="quasi-plot" class="stage-plot"></div>
+            <div id="quasi-readout" class="specimen-bar" aria-live="polite" aria-atomic="true"></div>
+          </div>
+        </div>
+
+        <div class="disclosure-stack">
+          <div class="disclosure-box">
+            <button type="button" class="project-action" data-project-disclosure aria-controls="nemotron-ablation-panel" aria-expanded="false" hidden>
+              <span>Technical detail: Nemotron-PII ablation (excluding public website URLs)</span>
+              <span class="project-action-icon" aria-hidden="true"><span></span></span>
+            </button>
+            <div class="disclosure-body" id="nemotron-ablation-panel">
+              <div id="nemotron-ablation-table"></div>
+            </div>
+          </div>
+
+          <div class="disclosure-box">
+            <button type="button" class="project-action" data-project-disclosure aria-controls="category-breakdown-panel" aria-expanded="false" hidden>
+              <span>Technical detail: per-category recall breakdown (Direct PII &amp; GDPR Quasi)</span>
+              <span class="project-action-icon" aria-hidden="true"><span></span></span>
+            </button>
+            <div class="disclosure-body" id="category-breakdown-panel">
+              <div id="category-breakdown-tables"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03. Secondary Supporting Stress Suite (Balanced Header + Collapsed Deep-Dive) -->
+      <section class="section" id="stress-tests" aria-labelledby="stress-title">
+        <span class="internal-badge">Internal Synthetic Stress Suite · Separate from Public Benchmark</span>
+        <div class="editorial-head">
+          <h2 id="stress-title">Long dossiers &amp; messy documents</h2>
+          <p class="section-lede">
+            On a separate 233-document blind synthetic stress suite, Shroud Deep-Scan holds 97.2% recall on ~5.8k-token dossiers and 95.9% Direct-ID recall on messy OCR, two-column PDFs, and Italian business records, compared to 75.8% and 65.6% for upstream OpenAI Privacy Filter (Q4).
+          </p>
+        </div>
+
+        <div class="disclosure-stack">
+          <div class="disclosure-box">
+            <button type="button" class="project-action" data-project-disclosure aria-controls="stress-detail-panel" aria-expanded="false" hidden>
+              <span>Open 5-tier synthetic stress chart, aggregate table &amp; caveats</span>
+              <span class="project-action-icon" aria-hidden="true"><span></span></span>
+            </button>
+            <div class="disclosure-body" id="stress-detail-panel">
+              <div id="stress-chart-slot" class="stage-plot"></div>
+              <div id="stress-table-slot"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 04. Methodology, Open-Source Links, Audit Artifacts & Caveats -->
+      <section class="section" id="methodology" aria-labelledby="method-title">
+        <div class="editorial-head">
+          <div>
+            <h2 id="method-title">Methodology &amp; transparency</h2>
+            <p class="section-lede">
+              Shroud is closed-source commercial software, evaluated strictly with shipped defaults and zero test-set tuning. Every open-source baseline ran at full strength on the exact same 1,194 frozen public documents.
+            </p>
+          </div>
+          <aside class="verification-note" aria-label="Independent verification">
+            <strong>Independent verification</strong>
+            <p>External teams can rerun every open-source baseline using the exact frozen sample IDs and label rules below. NDA evaluation binaries for <a href="../index.html#shroud">Shroud</a> (<a href="https://francescocelino.github.io/#shroud" target="_blank" rel="noopener noreferrer">overview ↗</a>) are available on request.</p>
+          </aside>
+        </div>
+
+        <div class="summary-cards" aria-label="Key evaluation notes">
+          <article class="summary-card">
+            <h3>Hardware tested</h3>
+            <p>Latency and peak RAM measured single-process on Apple M4 Pro (4 CPU threads, zero GPU). Verification on 8 GB x86 Windows hardware is pending.</p>
+          </article>
+          <article class="summary-card">
+            <h3>GDPR legal framing</h3>
+            <p>Reversible placeholder masking is <strong>pseudonymization (Art. 4(5))</strong>, not legal anonymization. Human review remains central to Shroud's workflow.</p>
+          </article>
+          <article class="summary-card">
+            <h3>Fair metric toggles</h3>
+            <p>Some models split spaces inside full names. Every chart lets engineers toggle between strict <strong>Span Recall</strong> and <strong>Char Recall</strong> with 95% confidence intervals.</p>
+          </article>
+        </div>
+
+        <div class="disclosure-stack">
+          <div class="disclosure-box">
+            <button type="button" class="project-action" data-project-disclosure aria-controls="sources-panel" aria-expanded="false" hidden>
+              <span>Open-source datasets &amp; evaluated baselines (links, commit SHAs &amp; licenses)</span>
+              <span class="project-action-icon" aria-hidden="true"><span></span></span>
+            </button>
+            <div class="disclosure-body" id="sources-panel">
+              <h3 class="table-subhead">Public datasets</h3>
+              <div id="datasets-table-slot"></div>
+              <h3 class="table-subhead">Evaluated open-source baselines</h3>
+              <div id="baselines-table-slot"></div>
+            </div>
+          </div>
+
+          <div class="disclosure-box">
+            <button type="button" class="project-action" data-project-disclosure aria-controls="caveats-panel" aria-expanded="false" hidden>
+              <span>Detailed technical caveats &amp; dataset quality disclosures</span>
+              <span class="project-action-icon" aria-hidden="true"><span></span></span>
+            </button>
+            <div class="disclosure-body" id="caveats-panel">
+              <div class="caveat-grid">
+                <article class="caveat-card">
+                  <h4>Boundary splitting on full names</h4>
+                  <p><code>nvidia/gliner-pii</code> and <code>Piiranha v1</code> predict <code>first_name</code> and <code>last_name</code> separately, leaving the interior space unmasked. Always inspect the <strong>Char Recall</strong> toggle alongside Complete Span Recall.</p>
+                </article>
+                <article class="caveat-card">
+                  <h4>Training-set overlap &amp; language scope</h4>
+                  <p><code>nvidia/gliner-pii</code> is English-only and was trained on the <code>nvidia/Nemotron-PII</code> training split (marked <code>*</code> throughout).</p>
+                </article>
+                <article class="caveat-card">
+                  <h4>Upstream dataset label noise</h4>
+                  <p>Non-English Gretel Finance rows contain synthetic placeholder tags (<code>[Party A Name]</code>, Italian headers <code>Nome</code>/<code>Indirizzo</code>/<code>Nazione</code>) that cap raw scores across all models. Nemotron-PII tags public websites (<code>traveladvisory.gov</code>, <code>help.verizon.com</code>); see the non-URL ablation above.</p>
+                </article>
+                <article class="caveat-card">
+                  <h4>Baseline licensing &amp; access terms</h4>
+                  <p><code>Piiranha v1</code> carries a non-commercial license (<code>CC-BY-NC-ND-4.0</code>). <code>Protegrity-PII</code> (gated Hugging Face repo) and <code>NVIDIA GLiNER-PII</code> carry custom upstream license terms.</p>
+                </article>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="subsection-title">Audit files</h3>
+        <div class="audit-grid">
+          <a class="audit-link" href="artifacts/sample_manifest.json">
+            <div>
+              <strong>sample_manifest.json</strong>
+              <span>1,200 frozen public document IDs &amp; SHA-256 (e0eaa83f…)</span>
+            </div>
+            <span aria-hidden="true">↗</span>
+          </a>
+          <a class="audit-link" href="artifacts/asset_manifest.json">
+            <div>
+              <strong>asset_manifest.json</strong>
+              <span>Pinned dataset revisions &amp; baseline model commit SHAs</span>
+            </div>
+            <span aria-hidden="true">↗</span>
+          </a>
+          <a class="audit-link" href="artifacts/schema.py">
+            <div>
+              <strong>schema.py</strong>
+              <span>Track 1 / Track 2 / Neutral / NO_MASK label mapping</span>
+            </div>
+            <span aria-hidden="true">↗</span>
+          </a>
+          <a class="audit-link" href="artifacts/benchmark-data.json">
+            <div>
+              <strong>benchmark-data.json</strong>
+              <span>Complete machine-readable metrics &amp; 95% CIs</span>
+            </div>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="wrap site-footer">
+    <div class="footer-identity">
+      <a class="wordmark" href="../index.html">D<span>AI</span>Y Lab</a>
+      <p>Independent AI workshop</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../index.html">Home</a>
+      <a href="https://github.com/22JohnGalt/DIY">GitHub</a>
+      <a href="https://github.com/22JohnGalt/DIY/blob/main/LICENSE">MIT license</a>
+    </nav>
+  </footer>
+</body>
+</html>

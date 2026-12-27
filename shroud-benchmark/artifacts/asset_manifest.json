@@ -1,0 +1,115 @@
+{
+  "generated_at": "2026-12-26 23:38:17",
+  "spacy_models": {
+    "en_core_web_lg": {
+      "status": "installed"
+    },
+    "it_core_news_lg": {
+      "status": "installed"
+    },
+    "de_core_news_lg": {
+      "status": "installed"
+    },
+    "fr_core_news_lg": {
+      "status": "installed"
+    },
+    "es_core_news_lg": {
+      "status": "installed"
+    }
+  },
+  "tab_echr": {
+    "echr_test.json": {
+      "url": "https://raw.githubusercontent.com/NorskRegnesentral/text-anonymization-benchmark/master/echr_test.json",
+      "docs": 127,
+      "bytes": 13103290,
+      "sha256": "cd0f0f15f84a8739654c7cf30c6be8ce27b051ef73974d39d792a0cb8c846379"
+    },
+    "echr_dev.json": {
+      "url": "https://raw.githubusercontent.com/NorskRegnesentral/text-anonymization-benchmark/master/echr_dev.json",
+      "docs": 127,
+      "bytes": 12643092,
+      "sha256": "8c3c7306f46b8d54debeb38ae11d8b0b8bcf4bdccbc3b6f13c12ad7be16893ec"
+    }
+  },
+  "hf_datasets": {
+    "gretel_finance_multilingual": {
+      "repo_id": "gretelai/synthetic_pii_finance_multilingual",
+      "revision": "7b844d16738527a04264f50214cb426a4cea0897",
+      "split": "test",
+      "rows": 5594,
+      "columns": [
+        "level_0",
+        "index",
+        "document_type",
+        "document_description",
+        "expanded_type",
+        "expanded_description",
+        "language",
+        "language_description",
+        "domain",
+        "generated_text",
+        "pii_spans",
+        "conformance_score",
+        "quality_score",
+        "toxicity_score",
+        "bias_score",
+        "groundedness_score"
+      ]
+    },
+    "nemotron_pii": {
+      "repo_id": "nvidia/Nemotron-PII",
+      "revision": "b70ffaf5ff39e079776134c5bf4381f00a9fd1ed",
+      "split": "test",
+      "rows": 100000,
+      "columns": [
+        "uid",
+        "domain",
+        "document_type",
+        "document_description",
+        "document_format",
+        "locale",
+        "text",
+        "spans",
+        "text_tagged"
+      ]
+    }
+  },
+  "external_models": {
+    "stock_opf_bf16": {
+      "repo_id": "openai/privacy-filter",
+      "revision": "7ffa9a043d54d1be65afb281eddf0ffbe629385b",
+      "bytes": 2826883120,
+      "license": "apache-2.0"
+    },
+    "piiranha_v1": {
+      "repo_id": "iiiorg/piiranha-v1-detect-personal-information",
+      "revision": "255acde67a2f34cf452eb42e365b24d2957352fc",
+      "bytes": 1133648075,
+      "license": "cc-by-nc-nd-4.0"
+    },
+    "gliner_multi_pii_v1": {
+      "repo_id": "urchade/gliner_multi_pii-v1",
+      "revision": "1fcf13e85f4eef5394e1fcd406cf2ca9ea82351d",
+      "bytes": 1155905399,
+      "license": "apache-2.0"
+    },
+    "nvidia_gliner_pii": {
+      "repo_id": "nvidia/gliner-pii",
+      "revision": "bd23e8ef4425fd04e34c5204ab49ffaa706eae79",
+      "bytes": 1793136338,
+      "license": "other"
+    },
+    "gliner2_pii_multi": {
+      "repo_id": "fastino/gliner2-privacy-filter-PII-multi",
+      "revision": "bb79244e189b0b5ae62b0abe00922b5931800864",
+      "bytes": 1245113569,
+      "license": "apache-2.0"
+    },
+    "protegrity_pii": {
+      "repo_id": "Protegrity/Protegrity-PII",
+      "revision": "4a19abe51d10b711bbc766d1300dbc744ce2dde4",
+      "bytes": 1132450595,
+      "license": "other"
+    }
+  }
+}
